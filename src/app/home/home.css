@@ -1,0 +1,101 @@
+/* FONT (add once globally) */
+/* font-family: 'Playfair Display', serif; */
+/* font-family: 'Poppins', sans-serif; */
+
+.hero {
+  height: 85vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* DARK OVERLAY */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* CENTER CARD */
+.hero-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(132, 90, 90, 0.85);
+  padding: 60px 80px;
+  border-radius: 16px;
+  text-align: center;
+  color: white;
+  max-width: 600px;
+}
+
+/* BRAND */
+.brand {
+  background: #7c4d4d;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  margin-bottom: 30px;
+  display: inline-block;
+}
+
+/* TEXT */
+.subtitle {
+  letter-spacing: 5px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.hero-card h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+/* BUTTON */
+.stay-btn {
+  background: #ae4848;
+  border: none;
+  color: white;
+  padding: 14px 32px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* NAV ARROWS */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: white;
+  cursor: pointer;
+}
+
+.prev {
+  left: 30px;
+}
+
+.next {
+  right: 30px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero-card {
+    padding: 40px 30px;
+  }
+
+  .hero-card h1 {
+    font-size: 42px;
+  }
+}

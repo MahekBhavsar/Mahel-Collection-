@@ -1,0 +1,19 @@
+<main class="homepage">
+  <div class="hero" [style.backgroundImage]="'url(' + currentImage + ')'">
+
+    <!-- Overlay card -->
+    <div class="hero-card">
+      <div class="brand">MAHEL BOUTIQUE</div>
+
+      <p class="subtitle">NEW ARRIVAL</p>
+      <h1>Elevated Style Essentials</h1>
+
+      <button routerLink="/collection" class="stay-btn">EXPLORE NOW </button>
+    </div>
+
+    <!-- arrows still work -->
+    <button class="nav prev" (click)="prev()">&#8592;</button>
+    <button class="nav next" (click)="next()">&#8594;</button>
+
+  </div>
+</main>

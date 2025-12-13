@@ -1,0 +1,147 @@
+/* Footer Base */
+.luxury-footer {
+  background: #1c1c1c; /* deep dark for luxury */
+  color: #e6d8ad; /* soft gold accent */
+  font-family: 'Montserrat', sans-serif;
+  padding: 60px 20px 20px;
+}
+
+/* Top Section */
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Brand Section */
+.footer-brand h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #f3c969;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #dcd6c5;
+  max-width: 280px;
+}
+
+.footer-brand .social-icons {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+}
+
+.footer-brand .social-icons a {
+  color: #dcd6c5;
+  font-size: 18px;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.footer-brand .social-icons a:hover {
+  color: #f3c969;
+  transform: scale(1.2);
+}
+
+/* Links Sections */
+.footer-links h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #f3c969;
+  font-weight: 600;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: #dcd6c5;
+  text-decoration: none;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.footer-links a:hover {
+  color: #f3c969;
+  transform: translateX(5px);
+}
+
+/* Newsletter Section */
+.footer-newsletter h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #f3c969;
+}
+
+.footer-newsletter p {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #dcd6c5;
+}
+
+.footer-newsletter form {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-newsletter input[type="email"] {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  flex: 1;
+  font-size: 14px;
+}
+
+.footer-newsletter button {
+  padding: 10px 20px;
+  border: none;
+  background: #f3c969;
+  color: #1c1c1c;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.footer-newsletter button:hover {
+  background: #e0b75e;
+}
+
+/* Bottom Section */
+.footer-bottom {
+  text-align: center;
+  margin-top: 50px;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+  padding-top: 20px;
+  font-size: 14px;
+  color: #dcd6c5;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .footer-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-links, .footer-newsletter, .footer-brand {
+    max-width: 100%;
+  }
+
+  .footer-newsletter form {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
