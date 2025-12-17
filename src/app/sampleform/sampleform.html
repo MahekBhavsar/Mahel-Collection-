@@ -1,31 +1,50 @@
 <form>
-  <div>
-    <label>Name:</label>
-    <input [(ngModel)]="nameInput" name="name">
-  </div>
+  <input placeholder="Name" [(ngModel)]="nameInput" name="name">
+  <input placeholder="Email" [(ngModel)]="emailInput" name="email">
+  <input placeholder="Password" type="password" [(ngModel)]="passwordInput" name="password">
+  <input placeholder="Address" [(ngModel)]="addressInput" name="address">
 
-  <div>
-    <label>Email:</label>
-    <input [(ngModel)]="emailInput" name="email">
-  </div>
-
-  <div>
-    <label>Password:</label>
-    <input type="password" [(ngModel)]="passwordInput" name="password">
-  </div>
-
-  <div>
-    <label>Address:</label>
-    <input [(ngModel)]="addressInput" name="address">
-  </div>
-
- <button type="button" class="btn-add" (click)="add()">Add</button>
-<button type="button" class="btn-delete" (click)="delete()">Delete</button>
-
+  <button type="button" (click)="add()">Add</button>
 </form>
 
-<p data-label="Name"><span>{{ nameDisplay() }}</span></p>
-<p data-label="Email"><span>{{ emailDisplay() }}</span></p>
-<p data-label="Password"><span>{{ passwordDisplay() }}</span></p>
-<p data-label="Address"><span>{{ addressDisplay() }}</span></p>
+<!-- ❌ Validation Message -->
+@if (errorMsg) {
+<p style="color: red; text-align: center; margin-top: 10px;">
+  {{ errorMsg }}
+</p>
+}
 
+<hr>
+
+<table border="1" width="100%">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Password</th>
+    <th>Address</th>
+    <th>Action</th>
+  </tr>
+
+  <!-- ✅ Show data -->
+  @for (user of users; track $index) {
+  <tr>
+    <td>{{ user.name }}</td>
+    <td>{{ user.email }}</td>
+    <td>{{ user.password }}</td>
+    <td>{{ user.address }}</td>
+    <td>
+      <button (click)="delete($index) " style="background:rgb(204, 123, 10); margin-left: 10px;">Delete</button>
+      <button (click)="edit(user)" style="background:red; margin-left: 10px;">Edit</button>
+
+  </tr>
+  }
+
+  <!-- 🚫 No Data -->
+  @if (users.length === 0) {
+  <tr>
+    <td colspan="5" style="text-align: center;">
+      No data available
+    </td>
+  </tr>
+  }
+</table>

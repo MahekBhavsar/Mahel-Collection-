@@ -1,44 +1,79 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-sampleform',
+  standalone: true,
   imports: [FormsModule],
   templateUrl: './sampleform.html',
-  styleUrl: './sampleform.css',
+  styleUrls: ['./sampleform.css'],
 })
 export class Sampleform {
-  // Input signals
-  nameInput = signal('');
-  emailInput = signal('');
-  passwordInput = signal('');
-  addressInput = signal('');
+  nameInput = '';
+  emailInput = '';
+  passwordInput = '';
+  addressInput = '';
 
-  // Display signals
-  nameDisplay = signal('');
-  emailDisplay = signal('');
-  passwordDisplay = signal('');
-  addressDisplay = signal('');
+  users: any[] = [];
+  editIndex: number | null = null;
+  errorMsg = '';
 
   add() {
-    // Copy input signals to display signals
-    this.nameDisplay.set(this.nameInput());
-    this.emailDisplay.set(this.emailInput());
-    this.passwordDisplay.set(this.passwordInput());
-    this.addressDisplay.set(this.addressInput());
+    // validation
+    if (
+      !this.nameInput ||
+      !this.emailInput ||
+      !this.passwordInput ||
+      !this.addressInput
+    ) {
+      this.errorMsg = 'Please fill all fields before adding.';
+      return;
+    }
+
+    if (this.editIndex === null) {
+      // ✅ ADD
+      this.users.push({
+        name: this.nameInput,
+        email: this.emailInput,
+        password: this.passwordInput,
+        address: this.addressInput,
+      });
+    } else {
+      // ✅ UPDATE (using index found by findIndex)
+      this.users[this.editIndex] = {
+        name: this.nameInput,
+        email: this.emailInput,
+        password: this.passwordInput,
+        address: this.addressInput,
+      };
+      this.editIndex = null;
+    }
+
+    this.errorMsg = '';
+    this.clearInputs();
   }
 
-  delete() {
-    // Clear all signals
-    this.nameInput.set('');
-    this.emailInput.set('');
-    this.passwordInput.set('');
-    this.addressInput.set('');
+  // 🔥 EDIT using findIndex()
+  edit(user: any) {
+    this.editIndex = this.users.findIndex(
+      u => u.name === user.name && u.email === user.email
+    );
 
-    this.nameDisplay.set('');
-    this.emailDisplay.set('');
-    this.passwordDisplay.set('');
-    this.addressDisplay.set('');
+    if (this.editIndex === -1) return;
+
+    this.nameInput = user.name;
+    this.emailInput = user.email;
+    this.passwordInput = user.password;
+    this.addressInput = user.address;
   }
 
+  delete(index: number) {
+    this.users.splice(index, 1);
+  }
+  clearInputs() {
+    this.nameInput = '';
+    this.emailInput = '';
+    this.passwordInput = '';
+    this.addressInput = '';
+  }
 }
